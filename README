@@ -95,7 +95,15 @@ A consulta é feita sob demanda e mantida em cache pelo período definido em
 `CACHE_TIMEOUT_SECONDS`. Se uma atualização falhar, o último cache válido
 continua disponível e o health check informa estado degradado.
 
-- `/`: catálogo de seminovos.
+- `/`: catálogo de seminovos em formato JSON (UTF-8, sem escape de acentos).
 - `/api/cache`: cache público contendo apenas os cinco campos permitidos.
 - `/health`: integridade da aplicação e da fonte de dados.
 - `/robots.txt` e `/sitemap.xml`: arquivos para indexadores.
+
+Histórico de alterações
+-----------------------
+
+- Conversão da rota `/` de HTML (`index.html`) para retorno direto em JSON
+  (com `ensure_ascii=False` para preservação de caracteres especiais em UTF-8).
+  Justificativa: correção de bugs de leitura da I.A do RD Station Conversas ao
+  consumir a página em HTML.
