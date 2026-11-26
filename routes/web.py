@@ -1,4 +1,4 @@
-from flask import Blueprint, Response, current_app, jsonify, render_template
+from flask import Blueprint, Response, current_app, jsonify
 from markupsafe import escape
 
 
@@ -11,15 +11,7 @@ def _service():
 
 @web_bp.get("/")
 def index():
-    snapshot = _service().get_snapshot()
-    return render_template(
-        "index.html",
-        dados=snapshot["dados"],
-        ultima=snapshot["ultima_atualizacao"],
-        quantidade=snapshot["quantidade"],
-        status=snapshot["status"],
-        public_base_url=current_app.config["PUBLIC_BASE_URL"],
-    )
+    return jsonify(_service().get_snapshot())
 
 
 @web_bp.get("/api/cache")

@@ -23,6 +23,7 @@ def create_app(service=None, environment=None):
         validate_production_settings()
 
     app = Flask(__name__)
+    app.json.ensure_ascii = False
     app.config.update(
         ENVIRONMENT=selected_environment,
         PUBLIC_BASE_URL=PUBLIC_BASE_URL or "http://localhost:5000",

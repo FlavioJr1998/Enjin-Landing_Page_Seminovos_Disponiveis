@@ -15,7 +15,7 @@ class FakeService:
             "dados": (
                 [
                     {
-                        "modelo": "Civic",
+                        "modelo": "Civic Furgão",
                         "ano": "2023",
                         "cor": "Preto",
                         "km": "18.000",
@@ -36,17 +36,26 @@ def make_client(service=None):
 
 def test_index_renders_only_public_vehicle_fields():
     response = make_client().get("/")
+    payload = response.get_json()
     body = response.get_data(as_text=True)
 
     assert response.status_code == 200
-    assert "Civic" in body
-    assert "2023" in body
-    assert "Preto" in body
-    assert "18.000" in body
-    assert "R$ 129.900" in body
+    assert response.is_json
+    assert payload["status"] == "online"
+    assert payload["quantidade"] == 1
+    assert payload["dados"] == [
+        {
+            "modelo": "Civic Furgão",
+            "ano": "2023",
+            "cor": "Preto",
+            "km": "18.000",
+            "valor_venda": "R$ 129.900",
+        }
+    ]
+    assert "Civic Furgão" in body
+    assert "\\u00e3" not in body
     assert "Chassi" not in body
-    assert "<table>" in body
-    assert "Escolha seu próximo veículo" not in body
+    assert "<table>" not in body
 
 
 def test_health_is_ok_with_fresh_cache():
